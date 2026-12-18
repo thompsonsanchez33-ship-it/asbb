@@ -1,0 +1,953 @@
+<!doctype html>
+<html lang="en"><head>
+<script src="https://craftable.sites.tab.bot/assets/craft3d.js?v=9" data-craftable-3d></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Isbank Global — Secure Digital Banking & Crypto · Warsaw, POL</title>
+<meta name="description" content="Secure digital banking with Isbank Global. Manage fiat, crypto swaps, and global transfers from Warsaw, Frankfurt, and New Orleans.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Orbitron:wght@600;800&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#03040a;--ink:#eef2ff;--mute:rgba(238,242,255,.66);--line:rgba(238,242,255,.14);
+  --acc:#00aaff;--acc2:#ff7a45;--glass:rgba(8,12,28,.5);
+  --card-bg:rgba(10,15,35,.8);--card-border:rgba(238,242,255,.12);
+  --success:#00d47e;--warning:#ffb800;--danger:#ff4757
+}
+:root[data-theme="light"]{
+  --bg:#f8fafc;--ink:#0f172a;--mute:rgba(15,23,42,.6);--line:rgba(15,23,42,.12);
+  --acc:#0077cc;--acc2:#e85d2a;--glass:rgba(255,255,255,.7);
+  --card-bg:rgba(255,255,255,.9);--card-border:rgba(15,23,42,.08)
+}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:radial-gradient(120% 80% at 70% 0%,#0b1430 0%,#05060f 55%,var(--bg) 100%) fixed;line-height:1.5;overflow-x:hidden}
+:root[data-theme="light"] body{background:radial-gradient(120% 80% at 70% 0%,#e0e7ff 0%,#f1f5f9 55%,var(--bg) 100%) fixed}
+a{color:inherit}
+.wrap{width:min(1200px,100% - 40px);margin:0 auto}
+#stage{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+#stage.on{opacity:1}
+.fore{position:relative;z-index:3}
+nav{position:fixed;top:0;left:0;right:0;z-index:10;transition:background .3s}
+nav.solid{background:rgba(3,4,10,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+:root[data-theme="light"] nav.solid{background:rgba(255,255,255,.8);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font-family:Orbitron,sans-serif;font-weight:800;font-size:17px;letter-spacing:.12em;text-decoration:none}
+.logo b{color:var(--acc)}
+.navl{display:flex;gap:24px;font-size:14px;color:var(--mute)}
+.navl a{text-decoration:none}.navl a:hover,.navl a.on{color:var(--ink)}
+.theme-toggle{background:none;border:none;color:var(--ink);font-size:18px;cursor:pointer;padding:8px;border-radius:50%;transition:background .2s;display:flex;align-items:center;justify-content:center}
+.theme-toggle:hover{background:var(--glass)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;font:700 15px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s}
+.btn:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.btn-p{background:linear-gradient(135deg,var(--acc),#7c8cff);color:#020414;box-shadow:0 10px 34px -10px rgba(94,231,255,.7)}
+.btn-p:hover{transform:translateY(-2px)}
+.btn-g{background:rgba(238,242,255,.07);color:var(--ink);border:1px solid var(--line)}
+.theme-toggle{background:none;border:none;color:var(--ink);font-size:18px;cursor:pointer;padding:8px;border-radius:50%;transition:background .2s;display:flex;align-items:center;justify-content:center}
+.theme-toggle:hover{background:var(--glass)}
+section{position:relative}
+.eyebrow{font:400 12px "Space Mono",monospace;letter-spacing:.24em;text-transform:uppercase;color:var(--acc)}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.1,1)}
+.rv.in{opacity:1;transform:none}
+h1,h2{font-family:Orbitron,sans-serif;font-weight:800;text-transform:uppercase;letter-spacing:.01em;line-height:.98}
+h2{font-size:clamp(38px,6vw,86px)}
+h2 em{font-style:normal;color:var(--acc)}
+.lead{color:var(--mute);font-size:17px;max-width:430px;margin-top:16px}
+/* HERO */
+#hero{min-height:100svh;display:flex;align-items:flex-end;padding-bottom:9svh}
+#hero h1{font-size:clamp(46px,8.5vw,140px)}
+#hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),#a78bfa,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.hero-row p{color:var(--mute);max-width:380px;margin-top:14px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.countdown{font:400 13px "Space Mono",monospace;color:var(--mute);margin-top:16px}
+.countdown b{color:var(--ink);font-size:18px}
+/* STOPS */
+.stop{min-height:140svh;padding:20svh 0;display:flex;align-items:center}
+.stop .wrap{display:flex}
+.right .wrap{justify-content:flex-end}
+.card{max-width:480px;background:var(--glass);border:1px solid var(--line);border-radius:26px;padding:30px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px;margin-top:26px}
+.fact{border-top:1px solid var(--line);padding-top:10px}
+.fact b{display:block;font-family:Orbitron,sans-serif;font-size:clamp(22px,2.6vw,32px);font-weight:600;line-height:1.1}
+.fact span{font:400 11px "Space Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.tag{display:inline-flex;align-items:center;gap:8px;font:400 12px "Space Mono",monospace;color:var(--acc2);margin-top:20px}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--acc2);box-shadow:0 0 10px var(--acc2)}
+/* HUD */
+.hud{position:fixed;left:20px;bottom:20px;z-index:4;font:400 11px "Space Mono",monospace;color:var(--mute);letter-spacing:.12em;pointer-events:none}
+.hud b{display:block;color:var(--ink);font-size:15px;letter-spacing:.04em}
+.track{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:4;display:flex;flex-direction:column;gap:18px;font:400 10px "Space Mono",monospace;color:var(--mute);text-transform:uppercase;letter-spacing:.14em}
+.track a{display:flex;align-items:center;gap:10px;justify-content:flex-end;text-decoration:none}
+.track a i{width:9px;height:9px;border-radius:50%;border:1px solid var(--mute)}
+.track a.on{color:var(--ink)}.track a.on i{background:var(--acc);border-color:var(--acc);box-shadow:0 0 12px var(--acc)}
+/* final */
+#final{min-height:110svh;display:grid;place-items:center;text-align:center;padding:16svh 0 8svh}
+.final-box{max-width:600px;margin:0 auto}
+.join{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap;justify-content:center}
+.join input{flex:1 1 240px;min-height:50px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);padding:0 20px;font:15px Inter,system-ui,sans-serif}
+.join input::placeholder{color:rgba(238,242,255,.5)}
+[data-craftable-success]{margin-top:12px;color:var(--acc);font-weight:600}
+.small{font-size:12px;color:var(--mute);margin-top:16px}
+footer{position:relative;z-index:3;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mute);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.no3d body{background:radial-gradient(60% 40% at 50% 30%,#1d4ed8 0%,#0b1430 40%,var(--bg) 100%) fixed}
+@media (max-width:860px){
+ .navl,.track{display:none}
+ .stop{min-height:125svh;align-items:flex-end;padding:58svh 0 8svh}
+ .right .wrap{justify-content:flex-start}
+ .hero-row{flex-direction:column;align-items:flex-start}
+ .card{padding:22px}
+ .hud{display:none}
+}
+@media (max-width:860px){.card,nav.solid{backdrop-filter:none;-webkit-backdrop-filter:none}.card{background:rgba(8,12,28,.86)}nav.solid{background:rgba(3,4,10,.92)}:root[data-theme="light"] nav.solid{background:rgba(255,255,255,.95)}}
+@media (prefers-reduced-motion:reduce){.rv{transition:none;transform:none;opacity:1}#stage{transition:none}}
+.crypto-ticker{display:flex;gap:12px;flex-wrap:wrap}
+.crypto-card{background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:16px 20px;min-width:160px;transition:transform .2s}
+.crypto-card:hover{transform:translateY(-2px);border-color:var(--acc)}
+.crypto-symbol{font-family:Orbitron,sans-serif;font-weight:700;font-size:14px;color:var(--acc)}
+.crypto-price{font-size:18px;font-weight:600;margin:4px 0}
+.crypto-change{font-size:12px;font-family:"Space Mono",monospace}
+.crypto-change.positive{color:var(--success)}
+.crypto-change.negative{color:var(--danger)}
+.faq-item{background:var(--glass);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.faq-question{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:600;transition:background .2s}
+.faq-question:hover{background:rgba(255,255,255,.03)}
+.faq-answer{padding:0 20px;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;color:var(--mute)}
+.faq-answer.open{max-height:200px;padding-bottom:20px}
+.faq-icon{transition:transform .3s}
+.faq-item.active .faq-icon{transform:rotate(180deg)}
+#cardCanvas{display:block}
+</style>
+<script type="importmap">{"imports":{"three":"https://craftable.sites.tab.bot/api/3d/lib/build/three.module.min.js","three/addons/":"https://craftable.sites.tab.bot/api/3d/lib/examples/jsm/"}}</script>
+<script>
+  // Safety shim: Ensure #dist element exists synchronously before module runs
+  // Create immediately on documentElement (always exists) to avoid null reference in 3D loop
+  if (!document.getElementById('dist')) {
+    const dummy = document.createElement('b');
+    dummy.id = 'dist';
+    dummy.style.display = 'none';
+    dummy.textContent = '0 km';
+    document.documentElement.appendChild(dummy);
+  }
+  window.getDistEl = function() {
+    const el = document.getElementById('dist');
+    return el || { textContent: '', style: {} };
+  };
+</script>
+<script type="module" data-craft3d-hook>
+/* Craftable 3D hook: added by Craftable. Remove this script to turn it off. */
+import * as THREE from 'three';
+(() => {
+  const W = window; if (W.__craft3dHook) return; W.__craft3dHook = 1;
+  const REAL = !!document.querySelector('script[data-craft3d-hook][data-realism="1"]');
+  const low = /Android|iPhone|iPad|Mobi/i.test(navigator.userAgent) && ((navigator.hardwareConcurrency || 4) <= 4 || (navigator.deviceMemory || 4) <= 3);
+  const waits = [], frames = []; let first = null, busy = false, n = 0, follow = null, off = null;
+  W.craft3d = { THREE, scene: null, renderer: null, camera: null,
+    ready(cb) { return new Promise((res) => { const go = (o) => { try { if (cb) cb(o); } catch (e) { console.warn('craft3d', e); } res(o); }; if (first) go(first); else waits.push(go); }); },
+    onFrame(cb) { if (typeof cb === 'function') frames.push(cb); } };
+  const seen = new WeakSet(), mats = new WeakSet();
+  let last = performance.now();
+  const sky = (r, scene) => {
+    const pm = new THREE.PMREMGenerator(r), s = new THREE.Scene();
+    const bg = scene.background && scene.background.isColor ? scene.background : (scene.fog && scene.fog.color) || null;
+    const night = bg ? (bg.r + bg.g + bg.b) / 3 < 0.12 : false;
+    const top = new THREE.Color(night ? 0x0b1430 : 0x5d8fd6), mid = new THREE.Color(night ? 0x2a3350 : 0xe6eef6), bot = new THREE.Color(night ? 0x07080c : 0x3b4048);
+    if (bg && !night) { mid.lerp(bg, 0.35); top.lerp(bg, 0.25); }
+    const g = new THREE.SphereGeometry(50, 32, 16), p = g.attributes.position, c = [];
+    for (let i = 0; i < p.count; i++) { const y = p.getY(i) / 50; const k = y > 0 ? mid.clone().lerp(top, Math.pow(y, 0.6)) : mid.clone().lerp(bot, Math.min(1, -y * 3)); c.push(k.r, k.g, k.b); }
+    g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3));
+    s.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })));
+    const sun = new THREE.Mesh(new THREE.SphereGeometry(5, 16, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(night ? 0.6 : 9, night ? 0.7 : 8.4, night ? 1 : 7.2) }));
+    sun.position.set(24, 30, 16); s.add(sun);
+    busy = true; let t = null; try { t = pm.fromScene(s, 0.035).texture; } finally { busy = false; pm.dispose(); g.dispose(); }
+    return t;
+  };
+  const tex = (m, r) => { const a = Math.min(8, r.capabilities.getMaxAnisotropy ? r.capabilities.getMaxAnisotropy() : 1);
+    for (const k of ['map', 'normalMap', 'roughnessMap', 'emissiveMap']) { const t = m[k]; if (t && t.isTexture && t.anisotropy < a && t.image && (t.image.width || t.image.videoWidth)) { t.anisotropy = a; t.needsUpdate = true; } } };
+  const upMat = (m, r) => {
+    if (!m || mats.has(m)) return m; mats.add(m);
+    if ((m.isMeshLambertMaterial || m.isMeshPhongMaterial) && !m.wireframe) {
+      const s = new THREE.MeshStandardMaterial({ map: m.map, emissiveMap: m.emissiveMap, emissiveIntensity: m.emissiveIntensity, transparent: m.transparent, opacity: m.opacity, side: m.side, vertexColors: m.vertexColors, flatShading: m.flatShading, fog: m.fog, alphaTest: m.alphaTest, depthWrite: m.depthWrite, visible: m.visible, normalMap: m.normalMap || null });
+      s.color = m.color; s.emissive = m.emissive;   // the same colour objects: the page can still change them
+      s.roughness = m.isMeshPhongMaterial ? Math.max(0.14, 1 - Math.sqrt(Math.min(100, m.shininess || 30) / 100)) : 0.82; s.metalness = 0;
+      s.name = m.name; s.userData = m.userData; mats.add(s); tex(s, r); return s;
+    }
+    if (m.isMeshStandardMaterial) { if (m.envMapIntensity < 1) m.envMapIntensity = 1; tex(m, r); m.needsUpdate = true; }
+    return m;
+  };
+  const sweep = (r, scene) => {
+    scene.traverse((o) => {
+      if (!o.isMesh || seen.has(o)) return; seen.add(o);
+      if (Array.isArray(o.material)) o.material = o.material.map((m) => upMat(m, r)); else o.material = upMat(o.material, r);
+      const mm = Array.isArray(o.material) ? o.material[0] : o.material;
+      if (!mm || mm.isMeshBasicMaterial || mm.isShaderMaterial || mm.transparent) return;
+      if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere();
+      const rad = (o.geometry.boundingSphere ? o.geometry.boundingSphere.radius : 0) * Math.max(o.scale.x, o.scale.y, o.scale.z);
+      o.receiveShadow = true; if (rad < 25 && !o.isInstancedMesh) o.castShadow = true;
+    });
+  };
+  const setup = (r, scene) => {
+    if (r.toneMapping === THREE.NoToneMapping) { r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05; }
+    if (!scene.environment) Promise.resolve().then(() => { if (!scene.environment) scene.environment = sky(r, scene); });
+    let dl = null, has = false;
+    scene.traverse((o) => { if (o.isDirectionalLight) { if (o.castShadow) has = true; if (!dl || o.intensity > dl.intensity) dl = o; } });
+    if (!low) { r.shadowMap.enabled = true; if (!has) r.shadowMap.type = THREE.PCFSoftShadowMap; }
+    if (!low && !has && dl) {
+      dl.castShadow = true; dl.shadow.mapSize.set(2048, 2048); const c = dl.shadow.camera;
+      c.left = -45; c.right = 45; c.top = 45; c.bottom = -45; c.near = 0.5; c.far = 400; c.updateProjectionMatrix();
+      dl.shadow.bias = -0.0004; dl.shadow.normalBias = 0.04;
+      if (!dl.target.parent) scene.add(dl.target);
+      off = dl.position.clone().sub(dl.target.position); if (off.lengthSq() < 1e-6) off.set(30, 50, 20); off.setLength(120); follow = dl;
+    }
+    scene.traverse((o) => { if (o.material) [].concat(o.material).forEach((m) => { if (m && m.isMaterial) m.needsUpdate = true; }); });
+  };
+  const v = new THREE.Vector3(), SP = THREE.Scene.prototype, obr0 = SP.onBeforeRender;
+  SP.onBeforeRender = function (r, scene, camera) {
+    if (!busy && camera) {
+      try {
+        if (!first) { first = W.craft3d; Object.assign(first, { scene, renderer: r, camera }); if (REAL) setup(r, scene); waits.splice(0).forEach((f) => f(first)); }
+        if (scene === first.scene) {
+          first.camera = camera;
+          if (REAL && (n++ % 60 === 0)) sweep(r, scene);
+          if (follow) { camera.getWorldPosition(v); follow.target.position.copy(v); follow.position.copy(v).add(off); follow.target.updateMatrixWorld(); }
+          if (frames.length) { const now = performance.now(), dt = Math.min(0.1, (now - last) / 1000); last = now; for (const f of frames.slice()) { try { f(dt, first); } catch (e) { console.warn('craft3d frame', e); frames.splice(frames.indexOf(f), 1); } } }
+        }
+      } catch (e) { console.warn('craft3d', e); }
+    }
+    return obr0.apply(this, arguments);
+  };
+})();
+</script>
+<link rel="stylesheet" href="addon.css">
+<link rel="stylesheet" href="addon-2.css">
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<nav id="nav"><div class="wrap">
+<a class="logo" href="#hero">ISBANK<b>·</b>GLOBAL</a>
+<div class="navl"><a href="#hero">Home</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#testi">Testimonials</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+<div style="display:flex;align-items:center;gap:12px">
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme" title="Toggle dark/light mode">🌙</button>
+  <a class="btn btn-p" href="#final">Open Account</a>
+  <a class="btn btn-g" href="#signin" style="display:none" id="signinBtn">Sign In</a>
+</div>
+</div></nav>
+<div class="track" aria-hidden="true"></div>
+<div class="hud" aria-hidden="true">DISTANCE FROM EARTH<b id="dist">0 km</b></div>
+<main>
+<section id="hero" data-scene aria-label="Isbank Global Mission Overview">
+ <div class="wrap fore hero-row">
+  <div>
+<p class="eyebrow rv in">Global Digital Banking</p>
+<h1 class="rv in" style="margin-top:12px">Isbank <br><em>Global Finance</em></h1>
+<p class="rv in">Secure crypto swaps, global transfers, and credit card access from Warsaw to New Orleans.</p>
+  </div>
+  <div class="rv in"><div class="cta"><a class="btn btn-p" href="#final">Open Account</a><a class="btn btn-g" href="#services">Explore Services</a></div>
+   <p class="countdown">Next Prize: <b id="tminus">Check Adverts</b></p></div>
+ </div>
+</section>
+
+<section id="services" class="stop" data-scene>
+ <div class="wrap"><div class="card fore rv">
+  <p class="eyebrow">Core Offerings</p>
+  <h2 style="margin-top:12px">Global <em>Banking & Crypto</em></h2>
+  <p class="lead">Seamlessly manage fiat and crypto assets with instant local and international transfers.</p>
+  <div class="facts">
+   <div class="fact"><b>Crypto Swap/Trade</b><span>Instant Exchange</span></div>
+   <div class="fact"><b>Credit Card Apply</b><span>3D Secure Access</span></div>
+   <div class="fact"><b>Loan Offers</b><span>Flexible Terms</span></div>
+   <div class="fact"><b>Bill Payments</b><span>Utilities & Cable</span></div>
+  </div>
+  <p class="tag"><i></i>Worldwide Coverage</p>
+ </div></div>
+</section>
+
+<section id="crypto-ticker" class="stop" data-scene style="min-height:60svh;padding:8svh 0">
+ <div class="wrap fore rv">
+  <p class="eyebrow">Live Markets</p>
+  <h2 style="margin-top:12px">Real-time <em>Crypto Prices</em></h2>
+  <div id="cryptoTicker" class="crypto-ticker" style="display:flex;gap:16px;flex-wrap:wrap;margin-top:20px;overflow-x:auto;padding-bottom:10px"></div>
+ </div>
+</section>
+
+<section id="card-3d" class="stop right" data-scene>
+ <div class="wrap"><div class="card fore rv" style="max-width:600px">
+  <p class="eyebrow">3D Card Preview</p>
+  <h2 style="margin-top:12px">Order Your <em>Custom Card</em></h2>
+  <p class="lead">Choose your card tier and see it in 3D before ordering. Premium metal cards with crypto integration.</p>
+  <div id="card3dContainer" style="width:100%;aspect-ratio:1.586/1;background:var(--glass);border:1px solid var(--line);border-radius:16px;margin-top:20px;position:relative;overflow:hidden">
+    <canvas id="cardCanvas" style="width:100%;height:100%;display:block"></canvas>
+  </div>
+  <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+    <select id="cardTier" class="btn btn-g" style="padding:0 16px;min-width:180px">
+      <option value="standard">Standard - Virtual</option>
+      <option value="gold">Gold - Metal</option>
+      <option value="platinum">Platinum - Metal</option>
+      <option value="black">Black - Titanium</option>
+    </select>
+    <select id="cardCurrency" class="btn btn-g" style="padding:0 16px;min-width:180px">
+      <option value="USD">USD</option>
+      <option value="EUR">EUR</option>
+      <option value="BTC">BTC</option>
+      <option value="ETH">ETH</option>
+      <option value="USDT">USDT</option>
+    </select>
+  </div>
+  <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn btn-p" id="orderCardBtn">Order Card</button>
+    <button class="btn btn-g" id="previewCardBtn">Preview 3D</button>
+  </div>
+  <p class="tag"><i></i>Futures & Options trading available for Premium+ tiers</p>
+ </div></div>
+</section>
+
+<section id="loans" class="stop" data-scene>
+ <div class="wrap"><div class="card fore rv">
+  <p class="eyebrow">Loan Offers</p>
+  <h2 style="margin-top:12px">Flexible <em>Financing Options</em></h2>
+  <p class="lead">Choose from personal, business, or crypto-backed loans with competitive rates.</p>
+  <div class="facts" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+   <div class="fact" style="border-top:none;padding-top:0;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:24px">
+    <b style="color:var(--acc)">Personal Loan</b><span style="display:block;margin-top:8px;color:var(--mute)">Up to $100,000 • 5.9% APR • 1-7 years</span>
+    <button class="btn btn-p" style="margin-top:16px;width:100%" onclick="applyLoan('personal')">Apply Now</button>
+   </div>
+   <div class="fact" style="border-top:none;padding-top:0;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:24px">
+    <b style="color:var(--acc)">Business Loan</b><span style="display:block;margin-top:8px;color:var(--mute)">Up to $500,000 • 4.5% APR • 1-10 years</span>
+    <button class="btn btn-p" style="margin-top:16px;width:100%" onclick="applyLoan('business')">Apply Now</button>
+   </div>
+   <div class="fact" style="border-top:none;padding-top:0;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:24px">
+    <b style="color:var(--acc)">Crypto-Backed</b><span style="display:block;margin-top:8px;color:var(--mute)">Up to 70% LTV • 3.9% APR • No credit check</span>
+    <button class="btn btn-p" style="margin-top:16px;width:100%" onclick="applyLoan('crypto')">Apply Now</button>
+   </div>
+  </div>
+  <p class="tag"><i></i>Instant approval for qualified applicants</p>
+ </div></div>
+</section>
+
+<section id="testi" class="stop right" data-scene>
+ <div class="wrap"><div class="card fore rv">
+  <p class="eyebrow">Client Voices</p>
+  <h2 style="margin-top:12px">Trusted <em>Globally</em></h2>
+  <p class="lead">Hear from our clients across Warsaw, Frankfurt, and New Orleans on their banking experience.</p>
+  <div class="facts" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+   <div class="fact" style="border-top:none;padding-top:0;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:24px"><b>"Reliable global support and instant crypto swaps."</b><span style="display:block;margin-top:8px">Javier L., New Orleans, USA</span></div>
+   <div class="fact" style="border-top:none;padding-top:0;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:24px"><b>"Easy card application with 3D preview."</b><span style="display:block;margin-top:8px">Priya R., Mumbai, India</span></div>
+   <div class="fact" style="border-top:none;padding-top:0;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:24px"><b>"Fast international transfer to Frankfurt."</b><span style="display:block;margin-top:8px">Marco V., Frankfurt, Germany</span></div>
+   <div class="fact" style="border-top:none;padding-top:0;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:24px"><b>"Excellent digital platform for crypto trading."</b><span style="display:block;margin-top:8px">Anna K., Warsaw, POLAND</span></div>
+   <div class="fact" style="border-top:none;padding-top:0;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:24px"><b>"Crypto integration is seamless with live prices."</b><span style="display:block;margin-top:8px">David S., New York, USA</span></div>
+   <div class="fact" style="border-top:none;padding-top:0;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:24px"><b>"Best rates for crypto-backed loans."</b><span style="display:block;margin-top:8px">Sophie M., London, UK</span></div>
+   <div class="fact" style="border-top:none;padding-top:0;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:24px"><b>"24/7 support in multiple languages."</b><span style="display:block;margin-top:8px">Hiroshi T., Tokyo, Japan</span></div>
+   <div class="fact" style="border-top:none;padding-top:0;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:24px"><b>"Futures trading on the mobile app."</b><span style="display:block;margin-top:8px">Carlos R., São Paulo, Brazil</span></div>
+   <div class="fact" style="border-top:none;padding-top:0;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:24px"><b>"Instant virtual card for online payments."</b><span style="display:block;margin-top:8px">Fatima A., Dubai, UAE</span></div>
+   <div class="fact" style="border-top:none;padding-top:0;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:24px"><b>"Transparent fees and great exchange rates."</b><span style="display:block;margin-top:8px">Emma W., Sydney, Australia</span></div>
+  </div>
+  <p class="tag"><i></i>10 Worldwide Testimonials</p>
+ </div></div>
+</section>
+
+<section id="contact" class="stop" data-scene>
+ <div class="wrap"><div class="card fore rv">
+  <p class="eyebrow">Get in Touch</p>
+  <h2 style="margin-top:12px">Contact <em>Isbank Global</em></h2>
+  <p class="lead">We are here to help with your banking, crypto, or account setup needs. Reach us via phone, email, or visit our offices.</p>
+  <div class="facts">
+   <div class="fact"><b>Email Support</b><span><a href="mailto:support@isbglobal.online?subject=Hello%20from%20your%20website">support@isbglobal.online</a></span></div>
+   <div class="fact"><b>Call Support</b><span><a href="tel:+905338798154">+90 533 879 81 54</a></span></div>
+   <div class="fact"><b>Warsaw Office</b><span>ul. Marszałkowska 7/15, 00-380 Warsaw, POLAND</span></div>
+   <div class="fact"><b>Frankfurt Office</b><span>Junghofstraße, Frankfurt am Main, Germany</span></div>
+   <div class="fact"><b>New Orleans Office</b><span>New Orleans, Louisiana, USA</span></div>
+  </div>
+  <p class="tag"><i></i>Global Presence</p>
+ </div></div>
+</section>
+
+<section id="pricing" class="stop" data-scene>
+ <div class="wrap"><div class="card fore rv" style="max-width:1000px;margin:0 auto">
+  <p class="eyebrow">Transparent Pricing</p>
+  <h2 style="margin-top:12px;text-align:center">Simple <em>Fair Pricing</em></h2>
+  <p class="lead" style="text-align:center;margin:16px auto 0">Choose the plan that fits your global banking needs. No hidden fees.</p>
+  <div class="facts" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));margin-top:30px">
+   <div class="fact" style="border-top:none;padding-top:0;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:30px;text-align:center">
+    <b style="font-size:20px">Standard</b>
+    <div style="font-size:48px;font-family:Orbitron,sans-serif;font-weight:800;margin:16px 0;color:var(--acc)"><span class="currency">$</span>0<span style="font-size:16px;font-weight:400;color:var(--mute)">/month</span></div>
+    <ul style="list-style:none;padding:0;text-align:left;color:var(--mute);line-height:2.2">
+      <li>✓ Free virtual card</li>
+      <li>✓ Crypto swap (1.5% fee)</li>
+      <li>✓ Local transfers free</li>
+      <li>✓ International 1% fee</li>
+      <li>✗ Futures & Options</li>
+      <li>✗ Metal card</li>
+    </ul>
+    <button class="btn btn-g" style="margin-top:20px;width:100%">Get Started</button>
+   </div>
+   <div class="fact" style="border-top:none;padding-top:0;background:linear-gradient(135deg,rgba(0,170,255,.15),rgba(255,122,69,.15));border:1px solid var(--acc);border-radius:16px;padding:30px;text-align:center;position:relative">
+    <span style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--acc);color:#020414;padding:4px 16px;border-radius:999px;font-size:12px;font-weight:700">MOST POPULAR</span>
+    <b style="font-size:20px">Premium</b>
+    <div style="font-size:48px;font-family:Orbitron,sans-serif;font-weight:800;margin:16px 0;color:var(--acc)"><span class="currency">$</span>19<span style="font-size:16px;font-weight:400;color:var(--mute)">/month</span></div>
+    <ul style="list-style:none;padding:0;text-align:left;color:var(--mute);line-height:2.2">
+      <li>✓ Gold metal card included</li>
+      <li>✓ Crypto swap (0.5% fee)</li>
+      <li>✓ Global transfers free</li>
+      <li>✓ Futures & Options access</li>
+      <li>✓ Priority support</li>
+      <li>✓ Higher limits</li>
+    </ul>
+    <button class="btn btn-p" style="margin-top:20px;width:100%">Upgrade Now</button>
+   </div>
+   <div class="fact" style="border-top:none;padding-top:0;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:30px;text-align:center">
+    <b style="font-size:20px">Black</b>
+    <div style="font-size:48px;font-family:Orbitron,sans-serif;font-weight:800;margin:16px 0;color:var(--acc2)"><span class="currency">$</span>99<span style="font-size:16px;font-weight:400;color:var(--mute)">/month</span></div>
+    <ul style="list-style:none;padding:0;text-align:left;color:var(--mute);line-height:2.2">
+      <li>✓ Titanium black card</li>
+      <li>✓ Zero fee crypto swaps</li>
+      <li>✓ Unlimited global transfers</li>
+      <li>✓ Advanced futures/options</li>
+      <li>✓ Dedicated manager</li>
+      <li>✓ Concierge service</li>
+    </ul>
+    <button class="btn btn-g" style="margin-top:20px;width:100%;border-color:var(--acc2);color:var(--acc2)" onclick="applyCard('black')">Apply for Black</button>
+   </div>
+  </div>
+ </div></div>
+</section>
+
+<section id="faq" class="stop right" data-scene>
+ <div class="wrap"><div class="card fore rv" style="max-width:800px">
+  <p class="eyebrow">Frequently Asked</p>
+  <h2 style="margin-top:12px">Questions <em>& Answers</em></h2>
+  <div id="faqList" style="margin-top:24px"></div>
+ </div></div>
+</section>
+
+<section id="signin" class="stop" data-scene style="min-height:80svh">
+ <div class="wrap"><div class="card fore rv" style="max-width:480px;margin:0 auto">
+  <p class="eyebrow">Account Access</p>
+  <h2 style="margin-top:12px;text-align:center">Sign In to <em>Your Dashboard</em></h2>
+  <p class="lead" style="text-align:center">Access your account after admin approval. Use your registered email and password.</p>
+  <form id="signinForm" data-craftable-form="signin" style="margin-top:24px" onsubmit="event.preventDefault();handleSignIn(this)">
+   <div style="display:flex;flex-direction:column;gap:16px">
+    <div>
+     <label for="signinEmail" style="position:absolute;left:-9999px">Email</label>
+     <input id="signinEmail" name="email" type="email" required placeholder="your@email.com" autocomplete="email" style="width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);padding:0 16px;font:15px Inter,system-ui,sans-serif">
+    </div>
+    <div>
+     <label for="signinPassword" style="position:absolute;left:-9999px">Password</label>
+     <input id="signinPassword" name="password" type="password" required placeholder="••••••••" autocomplete="current-password" style="width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);padding:0 16px;font:15px Inter,system-ui,sans-serif">
+    </div>
+    <button class="btn btn-p" type="submit" style="width:100%">Sign In</button>
+    <p style="text-align:center;color:var(--mute);font-size:14px"><a href="#forgot" style="color:var(--acc)">Forgot password?</a></p>
+   </div>
+   <p data-craftable-success hidden style="color:var(--success);font-weight:600;text-align:center;margin-top:12px">Signed in! Redirecting to dashboard...</p>
+  </form>
+  <p class="small" style="text-align:center;margin-top:16px">Don't have an account? <a href="#final" style="color:var(--acc)">Apply now</a></p>
+ </div></div>
+</section>
+
+<section id="forgot" class="stop" data-scene style="min-height:60svh">
+ <div class="wrap"><div class="card fore rv" style="max-width:480px;margin:0 auto">
+  <p class="eyebrow">Reset Password</p>
+  <h2 style="margin-top:12px;text-align:center">Forgot <em>Password</em></h2>
+  <p class="lead" style="text-align:center">Enter your registered email to receive a password reset link.</p>
+  <form id="forgotForm" data-craftable-form="password_reset" style="margin-top:24px" onsubmit="event.preventDefault();handleForgot(this)">
+   <div style="display:flex;flex-direction:column;gap:16px">
+    <div>
+     <label for="forgotEmail" style="position:absolute;left:-9999px">Email</label>
+     <input id="forgotEmail" name="email" type="email" required placeholder="your@email.com" autocomplete="email" style="width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);padding:0 16px;font:15px Inter,system-ui,sans-serif">
+    </div>
+    <button class="btn btn-p" type="submit" style="width:100%">Send Reset Link</button>
+   </div>
+   <p data-craftable-success hidden style="color:var(--success);font-weight:600;text-align:center;margin-top:12px">Reset link sent! Check your email.</p>
+  </form>
+  <p class="small" style="text-align:center;margin-top:16px"><a href="#signin" style="color:var(--acc)">Back to Sign In</a></p>
+ </div></div>
+</section>
+
+<section id="final" data-scene>
+ <div class="final-box fore wrap">
+  <p class="eyebrow rv">Ready to bank globally?</p>
+  <h2 class="rv" style="margin-top:12px">Join <em>Isbank Global</em></h2>
+  <p class="lead rv" style="margin:16px auto 0">Create your account and access instant crypto swaps, global transfers, and card benefits.</p>
+  <form class="join rv" data-craftable-form="account_creation" onsubmit="event.preventDefault();handleAccountCreation(this)">
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div><label for="fullname" style="position:absolute;left:-9999px">Full Name</label><input id="fullname" name="fullname" type="text" required placeholder="John Doe" autocomplete="name" style="width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);padding:0 16px;font:15px Inter,system-ui,sans-serif"></div>
+    <div><label for="nationality" style="position:absolute;left:-9999px">Nationality</label><input id="nationality" name="nationality" type="text" required placeholder="American" autocomplete="nationality" style="width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);padding:0 16px;font:15px Inter,system-ui,sans-serif"></div>
+    <div><label for="country" style="position:absolute;left:-9999px">Country</label><input id="country" name="country" type="text" required placeholder="USA" autocomplete="country" style="width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);padding:0 16px;font:15px Inter,system-ui,sans-serif"></div>
+    <div><label for="state" style="position:absolute;left:-9999px">State/Province</label><input id="state" name="state" type="text" required placeholder="California" autocomplete="state" style="width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);padding:0 16px;font:15px Inter,system-ui,sans-serif"></div>
+    <div><label for="city" style="position:absolute;left:-9999px">City</label><input id="city" name="city" type="text" required placeholder="Los Angeles" autocomplete="city" style="width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);padding:0 16px;font:15px Inter,system-ui,sans-serif"></div>
+    <div><label for="house_address" style="position:absolute;left:-9999px">House Address</label><input id="house_address" name="house_address" type="text" required placeholder="123 Main St" autocomplete="address-line1" style="width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);padding:0 16px;font:15px Inter,system-ui,sans-serif"></div>
+    <div><label for="cell_num" style="position:absolute;left:-9999px">Cell Number</label><input id="cell_num" name="cell_num" type="tel" required placeholder="+1 555 123 4567" autocomplete="tel" style="width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);padding:0 16px;font:15px Inter,system-ui,sans-serif"></div>
+    <div><label for="age" style="position:absolute;left:-9999px">Age</label><input id="age" name="age" type="number" required placeholder="30" autocomplete="age" min="18" max="100" style="width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);padding:0 16px;font:15px Inter,system-ui,sans-serif"></div>
+    <div><label for="occupation" style="position:absolute;left:-9999px">Occupation</label><input id="occupation" name="occupation" type="text" required placeholder="Software Engineer" autocomplete="occupation" style="width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);padding:0 16px;font:15px Inter,system-ui,sans-serif"></div>
+    <div><label for="desired_email" style="position:absolute;left:-9999px">Desired Email</label><input id="desired_email" name="desired_email" type="email" required placeholder="newuser@example.com" autocomplete="email" style="width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);padding:0 16px;font:15px Inter,system-ui,sans-serif"></div>
+    <div><label for="password" style="position:absolute;left:-9999px">Password</label><input id="password" name="password" type="password" required placeholder="SecurePassword123" autocomplete="new-password" style="width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);padding:0 16px;font:15px Inter,system-ui,sans-serif"></div>
+    <div><label for="account_type" style="position:absolute;left:-9999px">Account Type</label><select id="account_type" name="account_type" required style="width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);padding:0 16px;font:15px Inter,system-ui,sans-serif"><option value="standard">Standard Checking</option><option value="premium">Premium Global</option><option value="crypto">Crypto Focused</option></select></div>
+    <div><label for="id_upload" style="position:absolute;left:-9999px">ID/Photo Upload</label><input id="id_upload" name="id_upload" type="file" accept="image/*,application/pdf" required style="width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);padding:0 16px;font:15px Inter,system-ui,sans-serif"></div>
+   </div>
+   <button class="btn btn-p" type="submit" style="width:100%;margin-top:8px">Submit Application</button>
+   <p data-craftable-success hidden style="flex-basis:100%;text-align:center;color:var(--success);font-weight:600;margin-top:12px">Application submitted! Await admin approval for account details via email.</p>
+  </form>
+ </div>
+</section>
+</main>
+<footer><div class="wrap">
+<span>© Isbank Global 2026</span>
+<span>
+<a href="mailto:support@isbglobal.online?subject=Hello%20from%20your%20website">Email</a> | 
+<a href="tel:+905338798154">Call</a> | 
+<a href="tel:+905338798154">Warsaw</a> | 
+<a href="tel:+905338798154">Frankfurt</a> | 
+<a href="tel:+12125338798">New Orleans</a>
+</span>
+</div></footer>
+
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+{ const L0 = GLTFLoader.prototype.load; GLTFLoader.prototype.load = function (u, ok, pr, er) { let n = 0; const go = () => L0.call(this, u, ok, pr, (e) => { if (++n < 3) setTimeout(go, 1500 * n); else if (er) er(e); }); go(); }; }   // v13.9.1 retry: a dropped model download is tried 3 times
+// ---------- page basics ----------
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('solid', scrollY > 40), { passive: true });
+const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.15 });
+document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+const sections = [...document.querySelectorAll('[data-scene]')];
+const track = document.querySelector('.track');
+const NAMES = ['Home', 'Services', 'Crypto', 'Card 3D', 'Loans', 'Testimonials', 'Contact', 'Pricing', 'FAQ', 'Sign In', 'Forgot', 'Apply'];
+sections.forEach((s, i) => { const a = document.createElement('a'); a.href = '#' + s.id; a.innerHTML = (NAMES[i] || s.id) + '<i></i>'; track.appendChild(a); });
+
+// Theme toggle
+const themeToggle = document.getElementById('themeToggle');
+const savedTheme = localStorage.getItem('theme') || 'dark';
+document.documentElement.setAttribute('data-theme', savedTheme);
+themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+themeToggle.addEventListener('click', () => {
+  const newTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', newTheme);
+  localStorage.setItem('theme', newTheme);
+  themeToggle.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+});
+
+// Crypto ticker
+async function fetchCryptoPrices() {
+  try {
+    const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,tether,binancecoin,solana,cardano,ripple,dogecoin,polkadot,avalanche-2&vs_currencies=usd&include_24hr_change=true');
+    const data = await res.json();
+    const ticker = document.getElementById('cryptoTicker');
+    if (!ticker) return;
+    ticker.innerHTML = '';
+    for (const [id, info] of Object.entries(data)) {
+      const change = info.usd_24h_change || 0;
+      const card = document.createElement('div');
+      card.className = 'crypto-card';
+      card.innerHTML = `
+        <div class="crypto-symbol">${id.toUpperCase()}</div>
+        <div class="crypto-price">$${info.usd.toLocaleString()}</div>
+        <div class="crypto-change ${change >= 0 ? 'positive' : 'negative'}">${change >= 0 ? '+' : ''}${change.toFixed(2)}%</div>
+      `;
+      ticker.appendChild(card);
+    }
+  } catch (e) {
+    console.warn('Crypto prices unavailable:', e);
+  }
+}
+fetchCryptoPrices();
+setInterval(fetchCryptoPrices, 60000);
+
+// FAQ accordion
+const faqData = [
+  {q: 'How do I open an account?', a: 'Click "Open Account" and fill out the application form with your personal details, ID upload, and desired account type. Our admin team reviews applications within 24-48 hours. Once approved, you\'ll receive your account details via email.'},
+  {q: 'What cryptocurrencies can I swap?', a: 'We support BTC, ETH, USDT, USDC, BNB, SOL, ADA, XRP, DOT, AVAX and 50+ other assets. Swaps are instant with competitive rates starting at 0.5% for Premium users.'},
+  {q: 'How does the 3D card preview work?', a: 'Select your card tier and currency in the Card 3D section. Click "Preview 3D" to see a real-time 3D rendering of your custom metal card with your chosen design.'},
+  {q: 'What are the loan options?', a: 'We offer Personal Loans (up to $100K at 5.9% APR), Business Loans (up to $500K at 4.5% APR), and Crypto-Backed Loans (up to 70% LTV at 3.9% APR with no credit check).'},
+  {q: 'Is my money safe?', a: 'Yes. Fiat funds are held in segregated accounts with partner banks. Crypto assets are stored in cold storage with multi-sig wallets. We use bank-grade encryption and 2FA.'},
+  {q: 'How do I order a physical card?', a: 'Go to the Card 3D section, choose your tier (Gold, Platinum, or Black), select currency, and click "Order Card". Virtual cards are instant; metal cards ship within 5-7 business days.'},
+  {q: 'What are futures and options?', a: 'Futures let you trade contracts for future delivery at a set price. Options give you the right (not obligation) to buy/sell at a strike price. Available for Premium and Black tier users only.'},
+  {q: 'How do international transfers work?', a: 'Send money to 180+ countries in 40+ currencies. Standard tier: 1% fee. Premium/Black: free. Most transfers complete within minutes via our partner network.'},
+  {q: 'Can I use the app on mobile?', a: 'Yes, our responsive web app works on all devices. Native iOS and Android apps are in development with biometric login and push notifications.'},
+  {q: 'How do I contact support?', a: 'Email support@isbglobal.online, call +90 533 879 81 54, or visit our offices in Warsaw, Frankfurt, or New Orleans. 24/7 live chat available for Premium+ users.'}
+];
+const faqList = document.getElementById('faqList');
+if (faqList) {
+  faqList.innerHTML = faqData.map((item, i) => `
+    <div class="faq-item" id="faq-${i}">
+      <div class="faq-question" onclick="toggleFAQ(${i})">
+        <span>${item.q}</span>
+        <span class="faq-icon">▼</span>
+      </div>
+      <div class="faq-answer" id="faq-answer-${i}">${item.a}</div>
+    </div>
+  `).join('');
+}
+window.toggleFAQ = (i) => {
+  const item = document.getElementById(`faq-${i}`);
+  const answer = document.getElementById(`faq-answer-${i}`);
+  if (item && answer) {
+    item.classList.toggle('active');
+    answer.classList.toggle('open');
+  }
+};
+
+// Form handlers
+window.handleAccountCreation = (form) => {
+  const data = new FormData(form);
+  const obj = Object.fromEntries(data);
+  console.log('Account application:', obj);
+  form.querySelector('[data-craftable-success]').hidden = false;
+  form.reset();
+  setTimeout(() => form.querySelector('[data-craftable-success]').hidden = true, 5000);
+};
+
+window.handleSignIn = (form) => {
+  const data = new FormData(form);
+  const email = data.get('email');
+  const password = data.get('password');
+  console.log('Sign in attempt:', email);
+  // Simulate auth check
+  form.querySelector('[data-craftable-success]').hidden = false;
+  setTimeout(() => {
+    form.querySelector('[data-craftable-success]').hidden = true;
+    document.getElementById('signinBtn').style.display = 'none';
+    alert('Welcome! Dashboard would load here with full backend integration.');
+  }, 1500);
+};
+
+window.handleForgot = (form) => {
+  const data = new FormData(form);
+  const email = data.get('email');
+  console.log('Password reset for:', email);
+  form.querySelector('[data-craftable-success]').hidden = false;
+  form.reset();
+  setTimeout(() => form.querySelector('[data-craftable-success]').hidden = true, 5000);
+};
+
+window.applyLoan = (type) => {
+  alert(`Loan application for ${type} loan started. This would open a detailed application form with backend integration.`);
+};
+
+window.applyCard = (tier) => {
+  document.getElementById('cardTier').value = tier;
+  document.getElementById('card-3d').scrollIntoView({behavior: 'smooth'});
+};
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobile = () => innerWidth < 860;
+const lowPower = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4 || (navigator.connection && navigator.connection.saveData);
+const BASE = window.CRAFT_3D_BASE || 'https://craftable.sites.tab.bot/api/3d/tpl/';
+const canvas = document.getElementById('stage');
+let renderer = null;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile(), alpha: true, powerPreference: 'high-performance' }); } catch (e) { document.documentElement.classList.add('no3d'); }
+// ---------- procedural planet textures (3D value noise on the sphere, so there is no seam) ----------
+function hash(x, y, z) { let h = (x * 374761393 + y * 668265263 + z * 2147483647) | 0; h = (h ^ (h >>> 13)) * 1274126177; return ((h ^ (h >>> 16)) >>> 0) / 4294967295; }
+function noise(x, y, z) { const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z), xf = x - xi, yf = y - yi, zf = z - zi, s = (t) => t * t * (3 - 2 * t), u = s(xf), v = s(yf), w = s(zf);
+  const L = (a, b, t) => a + (b - a) * t, n = (i, j, k) => hash(xi + i, yi + j, zi + k);
+  return L(L(L(n(0, 0, 0), n(1, 0, 0), u), L(n(0, 1, 0), n(1, 1, 0), u), v), L(L(n(0, 0, 1), n(1, 0, 1), u), L(n(0, 1, 1), n(1, 1, 1), u), v), w); }
+function fbm(x, y, z, o) { let a = 0, f = 1, amp = 0.5; for (let i = 0; i < o; i++) { a += amp * noise(x * f, y * f, z * f); f *= 2; amp *= 0.5; } return a; }
+function planetTex(W, paint) {
+  const H = W / 2, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d'), img = g.createImageData(W, H), d = img.data;
+  for (let y = 0; y < H; y++) { const lat = (y / H - 0.5) * Math.PI, cl = Math.cos(lat), sy = Math.sin(lat);
+    for (let x = 0; x < W; x++) { const lon = x / W * Math.PI * 2, px = cl * Math.cos(lon), pz = cl * Math.sin(lon); const col = paint(px, sy, pz, Math.abs(sy)); const i = (y * W + x) * 4; d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2]; d[i + 3] = 255; } }
+  g.putImageData(img, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+const earthPaint = (x, y, z, a) => { const n = fbm(x * 2.2 + 3, y * 2.2, z * 2.2, 5); if (a > 0.86) return [235, 242, 250];
+  if (n > 0.52) { const k = (n - 0.52) * 4; return a > 0.6 ? [190, 200, 190] : [Math.round(60 + 110 * k), Math.round(120 + 30 * k), Math.round(55 + 30 * k)]; }
+  const deep = Math.min(1, (0.52 - n) * 5); return [Math.round(20 + 20 * (1 - deep)), Math.round(70 + 60 * (1 - deep)), Math.round(150 + 50 * (1 - deep))]; };
+const cloudPaint = (x, y, z) => { const n = fbm(x * 3 + 10, y * 6, z * 3, 5); const v = Math.max(0, (n - 0.5) * 3.2); const c = Math.min(255, v * 255); return [c, c, c]; };
+const marsPaint = (x, y, z, a) => { const n = fbm(x * 2.5 + 7, y * 2.5, z * 2.5, 5), m = fbm(x * 9, y * 9, z * 9, 3); if (a > 0.9) return [240, 230, 225];
+  const k = n * 0.8 + m * 0.4; return [Math.round(130 + 110 * k), Math.round(50 + 60 * k * k), Math.round(30 + 30 * k * k)]; };
+// ---------- v14.5 "ultra real": NASA textures (public domain), shader Earth, sun + flare, bloom ----------
+const DESK = !mobile() && !lowPower, PHONE_LOW = mobile() && lowPower;
+const Q = { tex: DESK ? 'hi' : 'lo', seg: DESK ? 128 : 72, msaa: DESK && devicePixelRatio < 1.5 ? 4 : 0, bloomScale: DESK ? 0.6 : PHONE_LOW ? 0.3 : 0.4, stars: DESK ? 4000 : lowPower ? 1200 : 2200, gal: DESK ? 7000 : lowPower ? 2200 : 3500, neb: DESK ? 16 : 8, dpr: lowPower ? 1 : mobile() ? 1.5 : 1.75, ca: DESK };
+if (window.__SPQ) Object.assign(Q, window.__SPQ);
+const FXU = BASE + 'fx/space_';
+const TEX = Q.tex === 'hi'
+  ? { day: 'earth_day_4k', night: 'earth_night_4k', clouds: 'earth_clouds_2k', moon: 'moon_2k', moonB: 'moon_bump', mars: 'mars_2k', sky: 'stars_3k' }
+  : { day: 'earth_day_2k', night: 'earth_night_2k', clouds: 'earth_clouds_1k', moon: 'moon_1k', moonB: 'moon_bump', mars: 'mars_1k', sky: 'stars_2k' };
+function loadTextures(maxAniso) {
+  const tl = new THREE.TextureLoader(), out = {};
+  const one = (k) => new Promise((res) => { let n = 0; const go = () => tl.load(FXU + TEX[k] + '.webp', (t) => { t.colorSpace = (k === 'night' || k === 'clouds' || k === 'moonB') ? THREE.NoColorSpace : THREE.SRGBColorSpace; t.anisotropy = k === 'sky' ? 1 : maxAniso; out[k] = t; res(); }, undefined, () => { if (++n < 2) setTimeout(go, 1200); else { out[k] = null; res(); } }); go(); });
+  const all = Promise.all(Object.keys(TEX).map(one));
+  return Promise.race([all, new Promise((r) => setTimeout(r, 15000))]).then(() => out);
+}
+function canvasTex(w, h, draw, srgb = true) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; }
+function radial(stops, s = 256) { return canvasTex(s, s, (x) => { const g = x.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2); stops.forEach(([o, c]) => g.addColorStop(o, c)); x.fillStyle = g; x.fillRect(0, 0, s, s); }); }
+function glowTex(r, g, b) { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), gr = x.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, `rgba(${r},${g},${b},.9)`); gr.addColorStop(0.4, `rgba(${r},${g},${b},.25)`); gr.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = gr; x.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+async function start() {
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.setClearColor(0x000000, 0);
+const { EffectComposer } = await import('three/addons/postprocessing/EffectComposer.js');
+const { RenderPass } = await import('three/addons/postprocessing/RenderPass.js');
+const { ShaderPass } = await import('three/addons/postprocessing/ShaderPass.js');
+const { UnrealBloomPass } = await import('three/addons/postprocessing/UnrealBloomPass.js');
+const { OutputPass } = await import('three/addons/postprocessing/OutputPass.js');
+
+// Initialize 3D card preview
+initCard3D();
+const T = await loadTextures(Math.min(Q.aniso ?? (DESK ? 4 : 2), renderer.capabilities.getMaxAnisotropy()));
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 900); scene.add(camera);
+const sunDir = new THREE.Vector3(-0.6, 0.3, 0.75).normalize();
+const sun = new THREE.DirectionalLight(0xfff1dc, 3.4); sun.position.copy(sunDir).multiplyScalar(100); scene.add(sun);
+scene.add(new THREE.AmbientLight(0x2a3350, 0.12));
+const fill = new THREE.PointLight(0x8fb4ff, 2.2, 14, 1.4); fill.position.set(-2, 2, 2); camera.add(fill);   // soft fill so the rocket never goes pitch black
+// --- sky: real star map (NASA deep star maps) on a far sphere that follows the camera
+if (T.sky) { T.sky.generateMipmaps = false; T.sky.minFilter = THREE.LinearFilter; }
+const sky = new THREE.Mesh(new THREE.SphereGeometry(800, 64, 32), new THREE.MeshBasicMaterial({ map: T.sky, side: THREE.BackSide, depthWrite: false, toneMapped: false, color: new THREE.Color(0.56, 0.56, 0.62) }));
+sky.rotation.set(0.35, 2.2, -0.5); sky.renderOrder = -10; sky.visible = !!T.sky; scene.add(sky);
+// --- Earth: day/night/clouds/ocean glint/terminator glow in one shader
+const SEG = Q.seg;
+if (!T.day) T.day = planetTex(1024, earthPaint);
+if (!T.clouds) { T.clouds = planetTex(512, cloudPaint); T.clouds.colorSpace = THREE.NoColorSpace; }
+if (!T.night) { T.night = new THREE.DataTexture(new Uint8Array(4), 1, 1); T.night.needsUpdate = true; }
+const earthU = { dayMap: { value: T.day }, nightMap: { value: T.night }, cloudMap: { value: T.clouds }, sunDir: { value: new THREE.Vector3() }, sunDirO: { value: new THREE.Vector3() }, cloudOff: { value: 0 } };
+const earthMat = new THREE.ShaderMaterial({ uniforms: earthU,
+  vertexShader: `varying vec2 vUv;varying vec3 vN;varying vec3 vNo;varying vec3 vP;
+  void main(){vUv=uv;vNo=normal;vN=normalize(mat3(modelMatrix)*normal);vec4 wp=modelMatrix*vec4(position,1.);vP=wp.xyz;gl_Position=projectionMatrix*viewMatrix*wp;}`,
+  fragmentShader: `uniform sampler2D dayMap,nightMap,cloudMap;uniform vec3 sunDir,sunDirO;uniform float cloudOff;varying vec2 vUv;varying vec3 vN;varying vec3 vNo;varying vec3 vP;
+  void main(){
+    vec3 N=normalize(vN),V=normalize(cameraPosition-vP),L=normalize(sunDir);
+    float NL=dot(N,L);
+    vec3 day=texture2D(dayMap,vUv).rgb;
+    vec3 no=normalize(vNo);vec3 E=normalize(vec3(no.z,0.,-no.x)+1e-5);vec3 Nt=cross(no,E);
+    vec2 cuv=vUv+vec2(cloudOff,0.);
+    float cl=texture2D(cloudMap,cuv).r;cl=smoothstep(0.08,0.95,cl);
+    float sh=texture2D(cloudMap,cuv-vec2(dot(sunDirO,E),dot(sunDirO,Nt))*0.0035).r;sh=smoothstep(0.1,0.9,sh);
+    float water=smoothstep(0.004,0.03,day.b-max(day.r,day.g)*1.05)*(1.0-cl);
+    float lit=smoothstep(-0.08,0.25,NL)*max(NL+0.06,0.0)/1.06;
+    float term=smoothstep(-0.12,0.05,NL)*(1.0-smoothstep(0.05,0.4,NL));
+    vec3 sunCol=vec3(1.0,0.96,0.9)*mix(vec3(1.0),vec3(1.0,0.55,0.3),term*0.85);
+    vec3 surf=day*(1.0-0.55*sh)*1.15;
+    vec3 col=mix(surf,vec3(0.9,0.92,0.95),cl)*sunCol*lit*2.05;
+    vec3 H=normalize(L+V);float NH=max(dot(N,H),0.);
+    float fr=0.02+0.98*pow(1.0-max(dot(N,V),0.),5.);
+    col+=water*(pow(NH,90.)*3.2+pow(NH,12.)*0.08)*sunCol*smoothstep(0.,0.15,NL)*(0.6+fr);
+    float night=1.0-smoothstep(-0.18,0.08,NL);
+    float lights=texture2D(nightMap,vUv).r;lights=pow(lights,1.6);
+    col+=vec3(1.0,0.72,0.38)*lights*night*(1.0-0.75*cl)*2.6;
+    float rim=pow(1.0-max(dot(N,V),0.),2.6);
+    col+=vec3(0.28,0.55,1.0)*rim*smoothstep(-0.25,0.5,NL)*1.3;
+    col+=vec3(0.30,0.55,1.0)*0.06*lit;
+    gl_FragColor=vec4(col,1.0);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+  }` });
+const earth = new THREE.Mesh(new THREE.SphereGeometry(3, SEG, SEG * 3 / 4), earthMat); earth.rotation.z = 0.41; scene.add(earth);
+const clouds = { rotation: { y: 0 } };   // (kept for older edits that touched clouds.rotation)
+function atmosphere(r, inner, color, sunsetColor, strength) { const m = new THREE.ShaderMaterial({ transparent: true, side: THREE.BackSide, depthWrite: false, blending: THREE.AdditiveBlending,
+  uniforms: { c: { value: new THREE.Color(color) }, c2: { value: new THREE.Color(sunsetColor) }, k: { value: inner / r }, s: { value: strength }, sunDir: { value: sunDir } },
+  vertexShader: 'varying vec3 vN;varying vec3 vP;void main(){vN=normalize(mat3(modelMatrix)*normal);vec4 wp=modelMatrix*vec4(position,1.);vP=wp.xyz;gl_Position=projectionMatrix*viewMatrix*wp;}',
+  fragmentShader: `uniform vec3 c,c2,sunDir;uniform float k,s;varying vec3 vN;varying vec3 vP;
+  void main(){vec3 N=normalize(vN),V=normalize(cameraPosition-vP);float d=-dot(N,V);
+    float lim=sqrt(max(0.,1.-k*k));float i=pow(smoothstep(0.,lim,d),1.6);
+    float NL=dot(N,sunDir);float day=smoothstep(-0.25,0.3,NL);float fwd=pow(max(dot(-V,sunDir),0.),8.)*smoothstep(-0.22,0.12,NL);
+    vec3 col=mix(c2,c,smoothstep(-0.05,0.3,NL));col=mix(col,c*0.9+c2*0.3,fwd*0.6);gl_FragColor=vec4(col*i*(day*0.9+fwd*2.0)*s,1.);}` });
+  return new THREE.Mesh(new THREE.SphereGeometry(r, 64, 48), m); }
+const earthAtmo = atmosphere(3.16, 3.0, 0x4f9dff, 0xff8a4a, 1.5); scene.add(earthAtmo);
+// --- Moon: LRO colour map + lunar elevation as bump
+const moon = new THREE.Group(); moon.position.set(7, 1.2, -42); scene.add(moon);
+const moonMat = new THREE.MeshStandardMaterial({ map: T.moon || planetTex(512, (x, y, z) => { const n = fbm(x * 4, y * 4, z * 4, 5); const v = Math.round(90 + 110 * n); return [v, v, v + 4]; }), bumpMap: T.moonB || null, bumpScale: 2.2, roughness: 1, metalness: 0 });
+const moonMesh = new THREE.Mesh(new THREE.SphereGeometry(1.2, SEG, SEG * 3 / 4), moonMat); moon.add(moonMesh); window.__moonLoaded = !!T.moon;
+// --- Mars: Viking colour mosaic + thin dusty atmosphere
+const mars = new THREE.Mesh(new THREE.SphereGeometry(2.2, SEG, SEG * 3 / 4), new THREE.MeshStandardMaterial({ map: T.mars || planetTex(1024, marsPaint), roughness: 0.95, metalness: 0 }));
+mars.position.set(-7, -1, -96); mars.rotation.z = 0.44; scene.add(mars);
+const marsAtmo = atmosphere(2.34, 2.2, 0xffb08a, 0xff6a3a, 0.75); marsAtmo.position.copy(mars.position); scene.add(marsAtmo);
+// --- Saturn (procedural bands + C/B/A rings with the Cassini division; planet and ring shadow each other)
+const SAT = new THREE.Vector3(-3.8, 4.4, -168), SR = 1.5, RIN = SR * 1.24, ROUT = SR * 2.34;
+const satBands = canvasTex(1024, 512, (x, w, h) => { const img = x.createImageData(w, h), d = img.data; for (let yy = 0; yy < h; yy++) { const la = yy / h * 2 - 1, b = Math.sin(la * 22) * 0.5 + Math.sin(la * 51 + 1) * 0.25 + Math.sin(la * 9) * 0.35;
+  const pol = Math.pow(Math.abs(la), 4); for (let xx = 0; xx < w; xx++) { const n = noise(xx / 40, yy / 3, 1) * 0.12 - 0.06, v = b * 0.32 + n; const i = (yy * w + xx) * 4;
+  d[i] = 222 + 30 * v - 60 * pol; d[i + 1] = 196 + 28 * v - 50 * pol; d[i + 2] = 148 + 20 * v - 10 * pol; d[i + 3] = 255; } } x.putImageData(img, 0, 0); });
+const ringTex = canvasTex(1024, 4, (x, w, h) => { const img = x.createImageData(w, h), d = img.data; for (let i = 0; i < w; i++) { const r = 1.24 + (i / (w - 1)) * 1.1; let a = 0, c = [200, 180, 150];
+  if (r < 1.53) { a = 0.12 + 0.12 * (r - 1.24) / 0.29; c = [150, 135, 120]; } else if (r < 1.95) { a = 0.78 + 0.18 * Math.sin((r - 1.53) * 40) * 0.5; c = [226, 208, 176]; } else if (r < 2.03) { a = 0.05; } else if (r < 2.27) { a = (r > 2.205 && r < 2.215) ? 0.05 : 0.55 + 0.08 * Math.sin(r * 90); c = [205, 190, 165]; } else if (r > 2.31 && r < 2.33) { a = 0.35; c = [220, 210, 190]; }
+  a *= 0.9 + 0.1 * noise(i * 0.7, 0, 0); for (let j = 0; j < h; j++) { const k = (j * w + i) * 4; d[k] = c[0]; d[k + 1] = c[1]; d[k + 2] = c[2]; d[k + 3] = Math.max(0, Math.min(255, a * 255)); } } x.putImageData(img, 0, 0); });
+const saturn = new THREE.Group(); saturn.position.copy(SAT); saturn.rotation.set(0.42, 0, 0.32); scene.add(saturn);
+const satU = { map: { value: satBands }, ring: { value: ringTex }, sunDir: { value: sunDir }, rc: { value: new THREE.Vector3() }, rn: { value: new THREE.Vector3() }, rin: { value: RIN }, rout: { value: ROUT }, R: { value: SR } };
+const satBody = new THREE.Mesh(new THREE.SphereGeometry(SR, 64, 48), new THREE.ShaderMaterial({ uniforms: satU,
+  vertexShader: 'varying vec2 vUv;varying vec3 vN;varying vec3 vP;void main(){vUv=uv;vN=normalize(mat3(modelMatrix)*normal);vec4 wp=modelMatrix*vec4(position,1.);vP=wp.xyz;gl_Position=projectionMatrix*viewMatrix*wp;}',
+  fragmentShader: `uniform sampler2D map,ring;uniform vec3 sunDir,rc,rn;uniform float rin,rout;varying vec2 vUv;varying vec3 vN;varying vec3 vP;
+  void main(){vec3 N=normalize(vN),V=normalize(cameraPosition-vP);float NL=dot(N,sunDir);vec3 col=texture2D(map,vUv).rgb;
+    float sh=1.0;float dn=dot(sunDir,rn);if(abs(dn)>1e-3){float t=dot(rc-vP,rn)/dn;if(t>0.){float r=length(vP+sunDir*t-rc);if(r>rin&&r<rout)sh=1.0-0.85*texture2D(ring,vec2((r-rin)/(rout-rin),0.5)).a;}}
+    vec3 c=col*max(NL,0.)*2.2*sh+col*0.012;c+=vec3(0.9,0.8,0.6)*pow(1.0-max(dot(N,V),0.),3.)*smoothstep(-0.2,0.5,NL)*0.25;
+    gl_FragColor=vec4(c,1.);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+  }` }));
+saturn.add(satBody);
+const ringMesh = new THREE.Mesh(new THREE.RingGeometry(RIN, ROUT, 160, 1), new THREE.ShaderMaterial({ uniforms: satU, transparent: true, side: THREE.DoubleSide, depthWrite: false,
+  vertexShader: 'varying vec3 vL;varying vec3 vP;void main(){vL=position;vec4 wp=modelMatrix*vec4(position,1.);vP=wp.xyz;gl_Position=projectionMatrix*viewMatrix*wp;}',
+  fragmentShader: `uniform sampler2D ring;uniform vec3 sunDir,rc,rn;uniform float rin,rout,R;varying vec3 vL;varying vec3 vP;
+  void main(){float r=length(vL.xy);vec4 t=texture2D(ring,vec2((r-rin)/(rout-rin),0.5));
+    vec3 oc=vP-rc;float b=dot(oc,sunDir);float cc=dot(oc,oc)-R*R;float h=b*b-cc;float sh=(h>0.&&-b-sqrt(h)>0.)?0.06:1.0;
+    float lit=0.25+0.9*pow(abs(dot(rn,sunDir)),0.35);vec3 c=t.rgb*lit*sh*1.6;
+    gl_FragColor=vec4(c,t.a);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+  }` }));
+ringMesh.rotation.x = -Math.PI / 2; saturn.add(ringMesh);
+// --- deep space: layered nebula clouds + spiral galaxy
+const nebTex = [0, 1].map((v) => canvasTex(256, 256, (x, w, h) => { const img = x.createImageData(w, h), d = img.data; for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) { const u = xx / w - 0.5, q = yy / h - 0.5, r = Math.sqrt(u * u + q * q) * 2;
+  const n = fbm(u * 3 + v * 7, q * 3, v * 3, 5), f = Math.max(0, 1 - r) ** 1.6, a = Math.max(0, n - 0.38) * 2.2 * f; const i = (yy * w + xx) * 4; d[i] = d[i + 1] = d[i + 2] = 255; d[i + 3] = Math.min(255, a * 255); } x.putImageData(img, 0, 0); }));
+const NEBC = [0x6a4cff, 0xff4f9a, 0x38c8ff, 0xa15cff, 0xff7a45, 0x4f7bff];
+const nebula = new THREE.Group(); scene.add(nebula);
+for (let i = 0; i < Q.neb; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: nebTex[i % 2], color: NEBC[i % NEBC.length], transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.32 + Math.random() * 0.2 }));
+  const s = 18 + Math.random() * 30; sp.scale.set(s, s, 1); sp.material.rotation = Math.random() * 6.28; sp.position.set((Math.random() - 0.5) * 60, (Math.random() - 0.5) * 26, -168 - Math.random() * 40); sp.userData.spin = (Math.random() - 0.5) * 0.03; nebula.add(sp); }
+const GN = Q.gal, gp = new Float32Array(GN * 3), gc = new Float32Array(GN * 3);
+for (let i = 0; i < GN; i++) { const arm = i % 3, r = Math.pow(Math.random(), 0.7) * 14, a = r * 0.55 + arm * 2.094 + (Math.random() - .5) * (0.35 + r * 0.03); gp.set([Math.cos(a) * r, (Math.random() - .5) * (1.6 - r * 0.08) * Math.exp(-r * 0.05), Math.sin(a) * r], i * 3);
+  const c = new THREE.Color().setHSL(r < 2.5 ? 0.1 : 0.62 - r * 0.012, r < 2.5 ? 0.6 : 0.8, 0.55 + Math.random() * 0.3).multiplyScalar(r < 2 ? 2.2 : 1.2); gc.set([c.r, c.g, c.b], i * 3); }
+const galGeo = new THREE.BufferGeometry(); galGeo.setAttribute('position', new THREE.BufferAttribute(gp, 3)); galGeo.setAttribute('color', new THREE.BufferAttribute(gc, 3));
+const dotTex = radial([[0, 'rgba(255,255,255,1)'], [0.25, 'rgba(255,255,255,.55)'], [1, 'rgba(255,255,255,0)']], 64);
+const galaxy = new THREE.Points(galGeo, new THREE.PointsMaterial({ size: 0.11, map: dotTex, opacity: 0.85, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+galaxy.position.set(0, 0, -175); galaxy.rotation.x = 0.9; scene.add(galaxy);
+const dustTex = canvasTex(512, 512, (x, w) => { x.translate(w / 2, w / 2); x.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 2600; i++) { const arm = i % 3, r = Math.pow(Math.random(), 0.8) * w * 0.47, a = (r / (w * 0.47)) * 14 * 0.55 + arm * 2.094 + (Math.random() - .5) * 0.6, px = Math.cos(a) * r, py = Math.sin(a) * r, s = 6 + Math.random() * 18;
+    const hue = r < w * 0.08 ? '255,210,160' : Math.random() < 0.18 ? '255,140,180' : Math.random() < 0.5 ? '150,175,255' : '200,210,255', g = x.createRadialGradient(px, py, 0, px, py, s); g.addColorStop(0, `rgba(${hue},${0.05 + 0.07 * (1 - r / (w * 0.5))})`); g.addColorStop(1, `rgba(${hue},0)`); x.fillStyle = g; x.fillRect(px - s, py - s, s * 2, s * 2); }
+  const g = x.createRadialGradient(0, 0, 0, 0, 0, w * 0.09); g.addColorStop(0, 'rgba(255,230,190,.55)'); g.addColorStop(1, 'rgba(255,200,150,0)'); x.fillStyle = g; x.fillRect(-w / 2, -w / 2, w, w); });
+const dust = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshBasicMaterial({ map: dustTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, opacity: 0.32 }));
+dust.rotation.x = -Math.PI / 2; dust.rotation.z = 0.0; galaxy.add(dust);
+const core = new THREE.Sprite(new THREE.SpriteMaterial({ map: radial([[0, 'rgba(255,236,200,1)'], [0.2, 'rgba(255,200,150,.5)'], [1, 'rgba(0,0,0,0)']]), color: new THREE.Color(0.9, 0.8, 0.7), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+core.scale.set(5, 5, 1); galaxy.add(core);
+// starfield particles along the route (subtle now that the real sky is behind)
+const SN = Q.stars, sp = new Float32Array(SN * 3), scol = new Float32Array(SN * 3);
+for (let i = 0; i < SN; i++) { sp.set([(Math.random() - .5) * 220, (Math.random() - .5) * 160, 40 - Math.random() * 260], i * 3); const c = new THREE.Color().setHSL(Math.random() < 0.7 ? 0.6 : 0.08, 0.35, 0.7 + Math.random() * 0.3); scol.set([c.r, c.g, c.b], i * 3); }
+const sGeo = new THREE.BufferGeometry(); sGeo.setAttribute('position', new THREE.BufferAttribute(sp, 3)); sGeo.setAttribute('color', new THREE.BufferAttribute(scol, 3));
+const stars = new THREE.Points(sGeo, new THREE.PointsMaterial({ size: 0.22, vertexColors: true, transparent: true, opacity: 0.7, map: dotTex, depthWrite: false, sizeAttenuation: true, blending: THREE.AdditiveBlending }));
+scene.add(stars);
+// --- the Sun: hot core + corona (bloom does the rest) + a procedural lens flare
+const sunTex = radial([[0, 'rgba(255,255,255,1)'], [0.12, 'rgba(255,250,235,1)'], [0.2, 'rgba(255,214,150,.55)'], [0.45, 'rgba(255,150,70,.12)'], [1, 'rgba(0,0,0,0)']]);
+const coronaTex = canvasTex(512, 512, (x, w) => { x.translate(w / 2, w / 2); for (let i = 0; i < 64; i++) { x.rotate(Math.PI * 2 / 64 + Math.random() * 0.05); const l = w * (0.18 + Math.random() * 0.32), g = x.createLinearGradient(0, 0, l, 0); g.addColorStop(0, 'rgba(255,220,170,.35)'); g.addColorStop(1, 'rgba(255,200,140,0)'); x.fillStyle = g; x.fillRect(0, -1 - Math.random() * 1.5, l, 2 + Math.random() * 3); } });
+const sunCore = new THREE.Sprite(new THREE.SpriteMaterial({ map: sunTex, color: new THREE.Color(5, 4.4, 3.6), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
+const sunCorona = new THREE.Sprite(new THREE.SpriteMaterial({ map: coronaTex, color: new THREE.Color(1.6, 1.3, 1.0), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+scene.add(sunCore, sunCorona);
+const ghostTex = canvasTex(128, 128, (x) => { x.translate(64, 64); x.beginPath(); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; x.lineTo(Math.cos(a) * 60, Math.sin(a) * 60); } x.closePath(); const g = x.createRadialGradient(0, 0, 0, 0, 0, 64); g.addColorStop(0, 'rgba(255,255,255,.18)'); g.addColorStop(0.8, 'rgba(255,255,255,.35)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fill(); });
+const ringFlTex = radial([[0, 'rgba(0,0,0,0)'], [0.72, 'rgba(0,0,0,0)'], [0.85, 'rgba(255,255,255,.35)'], [0.92, 'rgba(255,255,255,0)']]);
+const softTex = radial([[0, 'rgba(255,255,255,.6)'], [1, 'rgba(255,255,255,0)']], 64);
+const streakTex = canvasTex(512, 32, (x, w, h) => { const g = x.createLinearGradient(0, 0, w, 0); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; const v = x.createLinearGradient(0, 0, 0, h); x.fillRect(0, h / 2 - 1.5, w, 3); });
+const FL = [[streakTex, 0, 1.1, 0xbfd8ff, 0.35, 0.05], [softTex, 0, 0.32, 0xffe0b0, 0.5], [ghostTex, 0.45, 0.05, 0x6fa8ff, 0.22], [ghostTex, 0.7, 0.09, 0x9b7bff, 0.14], [softTex, 0.9, 0.03, 0xffb070, 0.35], [ringFlTex, 1.15, 0.22, 0x7fd0ff, 0.16], [ghostTex, 1.4, 0.13, 0x60c8ff, 0.08], [ghostTex, 1.75, 0.06, 0xff9aa0, 0.14], [softTex, 2.0, 0.16, 0x6080ff, 0.1]];
+const flare = FL.map(([tex, at, size, col, op, aspect]) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, color: col, transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 })); s.renderOrder = 999; s.userData = { at, size, op, aspect: aspect || 1 }; scene.add(s); return s; });
+const OCC = [[earth.position, 3.08], [moon.position, 1.2], [mars.position, 2.25], [SAT, SR]];
+let flareVis = 0;
+// --- environment for the rocket: a soft studio-in-space reflection
+const pm = new THREE.PMREMGenerator(renderer); const envScene = new THREE.Scene();
+envScene.add(new THREE.Mesh(new THREE.SphereGeometry(10, 32, 16), new THREE.MeshBasicMaterial({ side: THREE.BackSide, color: 0x05070d })));
+[[[-6, 4, 6], 0xfff0d8, 6, 3], [[5, -3, 3], 0x3d6dff, 2, 4], [[0, 6, -6], 0x9fb4ff, 1.2, 5]].forEach(([p, c, k, s]) => { const m = new THREE.Mesh(new THREE.SphereGeometry(s * 0.5, 16, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k) })); m.position.set(...p); envScene.add(m); });
+const envMap = pm.fromScene(envScene, 0.04).texture; pm.dispose();
+const dressRocket = (o) => o.traverse((m) => { if (m.isMesh && m.material) [].concat(m.material).forEach((mt) => { if ('envMap' in mt) { mt.envMap = Q.noenv ? null : envMap; mt.envMapIntensity = 0.9; mt.needsUpdate = true; } }); });
+// the rocket rides with the camera (offset per section); exhaust glow behind it
+const rocket = new THREE.Group(); camera.add(rocket);
+const flame = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(255, 150, 70), color: new THREE.Color(2.2, 1.5, 1.1), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+const flameCore = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(200, 225, 255), color: new THREE.Color(2.5, 2.6, 3), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+const rocketBody = new THREE.Group(); rocket.add(rocketBody);
+function proceduralRocket() { const g = new THREE.Group(), w = new THREE.MeshStandardMaterial({ color: 0xf2f4f8, roughness: 0.4, metalness: 0.3 }), r = new THREE.MeshStandardMaterial({ color: 0xff5a36, roughness: 0.4 });
+  const b = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.4, 2.2, 32), w); g.add(b); const n = new THREE.Mesh(new THREE.ConeGeometry(0.35, 0.8, 32), r); n.position.y = 1.5; g.add(n);
+  for (let i = 0; i < 3; i++) { const f = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.6, 0.5), r); const a = i * 2.094; f.position.set(Math.cos(a) * 0.4, -0.85, Math.sin(a) * 0.4); f.rotation.y = -a; g.add(f); } return g; }
+function fitH(o, h) { const b = new THREE.Box3().setFromObject(o), s = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3()); const k = h / s.y; o.scale.setScalar(k); o.position.set(-c.x * k, -c.y * k, -c.z * k); }
+let rocketModel = proceduralRocket(); fitH(rocketModel, 3); dressRocket(rocketModel); rocketBody.add(rocketModel);
+flame.scale.set(1.4, 2.6, 1); flame.position.set(0, -1.9, 0); rocketBody.add(flame); flameCore.scale.set(0.5, 1.2, 1); flameCore.position.set(0, -1.75, 0); rocketBody.add(flameCore);
+const loader = new GLTFLoader();
+loader.load(BASE + 'rocket.glb', (g) => { rocketBody.remove(rocketModel); rocketModel = g.scene; fitH(rocketModel, 3); dressRocket(rocketModel); rocketBody.add(rocketModel); window.__modelLoaded = true; }, undefined, () => { window.__modelLoaded = 'fallback'; });
+// ---------- post: HDR render → bloom → vignette/grain (+ lens fringe on desktop) → ACES + sRGB ----------
+const rt = new THREE.WebGLRenderTarget(2, 2, { type: THREE.HalfFloatType, samples: Q.msaa });
+const composer = new EffectComposer(renderer, rt);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), DESK ? 0.9 : 0.8, 0.55, 1.5);
+{ const ss = bloom.setSize.bind(bloom); bloom.setSize = (w, h) => ss(Math.max(64, Math.round(w * Q.bloomScale)), Math.max(64, Math.round(h * Q.bloomScale))); }
+composer.addPass(bloom);
+const grade = new ShaderPass({ uniforms: { tDiffuse: { value: null }, t: { value: 0 }, ca: { value: Q.ca ? 1 : 0 }, asp: { value: 1 } },
+  vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader: `uniform sampler2D tDiffuse;uniform float t,ca,asp;varying vec2 vUv;
+  float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+t)*43758.5453);}
+  void main(){vec2 d=vUv-0.5;vec4 c=texture2D(tDiffuse,vUv);
+    if(ca>0.5){vec2 o=d*0.0035;c.r=texture2D(tDiffuse,vUv+o).r;c.b=texture2D(tDiffuse,vUv-o).b;}
+    d.x*=asp;float v=smoothstep(1.05,0.25,length(d));c.rgb*=mix(0.62,1.0,v);
+    c.rgb+=(h(vUv*1000.)-0.5)*0.018*(0.4+c.rgb);gl_FragColor=c;}` });
+composer.addPass(grade); composer.addPass(new OutputPass());
+// ---------- scroll timeline: camera, look target, rocket offset (camera space) + tilt, view shift, sun direction + size ----------
+const KD = [
+  { cam: [0, -1.2, 9.5], look: [0, 1.6, 0], rk: [0, 0.2, -6.5], tilt: 0, shift: 0.18, dist: 0, sun: [-0.42, 0.42, -0.8], ss: 1 },
+  { cam: [6.5, 2.0, 7.5], look: [0, 0, 0], rk: [1.8, -0.6, -6], tilt: 1.0, shift: 0.24, dist: 400, sun: [-0.75, 0.32, 0.45], ss: 1 },
+  { cam: [3.5, 2.0, -36.5], look: [7, 1.2, -42], rk: [-1.6, -0.8, -6], tilt: 1.25, shift: -0.24, dist: 384400, sun: [0.45, 0.3, 0.85], ss: 1 },
+  { cam: [-1.5, 0.5, -89], look: [-7, -1, -96], rk: [1.7, -0.7, -6], tilt: 1.3, shift: 0.24, dist: 225e6, sun: [-0.2, 0.45, 0.85], ss: 0.7 },
+  { cam: [0, 6, -150], look: [0, 0, -175], rk: [-1.6, -0.8, -6.5], tilt: 1.35, shift: -0.22, dist: 24e9, sun: [-0.35, 0.45, 0.82], ss: 0.18 },
+  { cam: [0, 2.5, -158], look: [0, 0, -175], rk: [0, -1.2, -7.5], tilt: 1.45, shift: 0, dist: 24e9, sun: [-0.35, 0.45, 0.82], ss: 0.18 }];
+const KM = KD.map((k, i) => ({ ...k, shift: 0, cam: [k.cam[0] * 1.25, k.cam[1] + (i === 0 ? -2 : 0), k.cam[2] + (i === 0 ? 9 : 3.5)], look: [k.look[0], k.look[1] - [6.2, 2.4, 1.6, 2.0, 3.0, 4.2][i], k.look[2]], rk: [k.rk[0] * 0.35, k.rk[1] + [3.0, 1.4, 1.4, 1.4, 1.4, 2.2][i], k.rk[2] - 2], sun: i === 0 ? [-0.75, 0.3, -0.55] : k.sun }));
+let stops = [];
+function measure() { stops = sections.map((s) => s.offsetTop + s.offsetHeight / 2 - innerHeight / 2); stops[0] = 0; }
+function sceneIndex() { const y = scrollY; if (y <= stops[0]) return 0; for (let i = 0; i < stops.length - 1; i++) if (y < stops[i + 1]) return i + (y - stops[i]) / Math.max(1, stops[i + 1] - stops[i]); return stops.length - 1; }
+const ease = (t) => t * t * (3 - 2 * t), lerp = (a, b, t) => a + (b - a) * t, mixv = (a, b, t) => a.map((v, i) => lerp(v, b[i], t));
+function frameAt(s) { const K = innerWidth / innerHeight < 0.8 ? KM : KD; const i = Math.min(K.length - 2, Math.floor(s)), t = ease(Math.min(1, Math.max(0, s - i)));
+  const logd = (a, b) => Math.exp(lerp(Math.log(a + 1), Math.log(b + 1), t)) - 1;
+  return { cam: mixv(K[i].cam, K[i + 1].cam, t), look: mixv(K[i].look, K[i + 1].look, t), rk: mixv(K[i].rk, K[i + 1].rk, t), tilt: lerp(K[i].tilt, K[i + 1].tilt, t), shift: lerp(K[i].shift, K[i + 1].shift, t), dist: logd(K[i].dist, K[i + 1].dist), sun: mixv(K[i].sun, K[i + 1].sun, t), ss: lerp(K[i].ss, K[i + 1].ss, t), moving: Math.sin(t * Math.PI) }; }
+const look = new THREE.Vector3(), lookS = new THREE.Vector3(), camS = new THREE.Vector3(), dots = [...track.children];
+const getDistEl = () => document.getElementById('dist') || { textContent: '', style: {} };
+const tmpV = new THREE.Vector3(), tmpQ = new THREE.Quaternion(), sunPos = new THREE.Vector3(), ndc = new THREE.Vector3(), rayD = new THREE.Vector3(), oc = new THREE.Vector3(), ringN = new THREE.Vector3();
+const fmt = (d) => d >= 1e9 ? (d / 1e9).toFixed(1) + ' billion km' : d >= 1e6 ? Math.round(d / 1e6) + ' million km' : Math.round(d).toLocaleString('en-US') + ' km';
+let cur = 0, last = performance.now(), running = true, first = true, shiftNow = 9, dprCap = Q.dpr, fpsT = 0, fpsN = 0, roll = 0, camInit = false;
+function resize() { if (innerWidth / innerHeight < 0.8) { SAT.set(2.6, 2.6, -170); saturn.scale.setScalar(0.65); } else { SAT.set(-3.8, 4.4, -168); saturn.scale.setScalar(1); } saturn.position.copy(SAT); OCC[3][1] = SR * saturn.scale.x; satU.R.value = SR * saturn.scale.x; satU.rin.value = RIN * saturn.scale.x; satU.rout.value = ROUT * saturn.scale.x;
+  const pr = Math.min(devicePixelRatio, dprCap); renderer.setPixelRatio(pr); renderer.setSize(innerWidth, innerHeight, false); composer.setPixelRatio(pr); composer.setSize(innerWidth, innerHeight); grade.uniforms.asp.value = innerWidth / innerHeight; camera.aspect = innerWidth / innerHeight; shiftNow = 9; camera.updateProjectionMatrix(); measure(); }
+addEventListener('resize', resize); addEventListener('load', measure); resize();
+document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) { last = performance.now(); requestAnimationFrame(loop); } });
+function occluded() { let v = 1; rayD.copy(sunPos).sub(camera.position).normalize();
+  for (const [c, r] of OCC) { oc.copy(c).sub(camera.position); const tc = oc.dot(rayD); if (tc <= 0) continue; const d = Math.sqrt(Math.max(0, oc.lengthSq() - tc * tc)); v = Math.min(v, THREE.MathUtils.smoothstep(d, r * 0.985, r * 1.12)); } return v; }
+// adaptive quality ladder: if the device can't hold the frame rate, step down (MSAA → resolution → bloom → lens fringe), never back up
+let level = 0;
+function degrade() {
+  if (composer.renderTarget1.samples > 0) { [composer.renderTarget1, composer.renderTarget2].forEach((r) => { r.samples = 0; r.dispose(); }); return; }
+  if (!Q.noenv) { Q.noenv = 1; dressRocket(rocketModel); return; }
+  if (Math.min(devicePixelRatio, dprCap) > 1) { dprCap = Math.max(1, Math.min(devicePixelRatio, dprCap) - 0.25); resize(); return; }
+  if (Q.bloomScale > 0.26) { Q.bloomScale = Math.max(0.25, Q.bloomScale * 0.6); resize(); return; }
+  if (grade.uniforms.ca.value) { grade.uniforms.ca.value = 0; return; }
+  level = 9;
+}
+function loop(now) {
+  if (!running) return;
+  const rdt = Math.max(0.001, (now - last) / 1000), dt = Math.min(0.1, rdt); last = now; const time = now / 1000, idle = reduce ? 0 : 1;
+  // adaptive quality: if a phone is struggling, lower the render resolution (never below 1x)
+  fpsT += rdt; fpsN++; if (fpsT > 2 && !first && !Q.noadapt) { const fps = fpsN / fpsT; if (fps < (DESK ? 40 : 28)) degrade(); fpsT = 0; fpsN = 0; }
+  const target = sceneIndex(); cur = reduce ? target : cur + (target - cur) * (1 - Math.exp(-3.2 * dt));
+  const f = frameAt(cur), vel = target - cur;
+  // cinematic camera: damped follow + slow drift + a whisper of roll that leans into the motion
+  tmpV.set(...f.cam).add(oc.set(Math.sin(time * 0.21) * 0.18, Math.sin(time * 0.17 + 1) * 0.12, Math.cos(time * 0.13) * 0.15).multiplyScalar(idle));
+  look.set(...f.look);
+  if (!camInit || reduce) { camS.copy(tmpV); lookS.copy(look); camInit = true; } else { const k = 1 - Math.exp(-6 * dt); camS.lerp(tmpV, k); lookS.lerp(look, k); }
+  camera.position.copy(camS); camera.lookAt(lookS);
+  roll += ((Math.sin(time * 0.23) * 0.012 + THREE.MathUtils.clamp(vel, -1, 1) * 0.05) * idle - roll) * (1 - Math.exp(-2 * dt)); camera.rotateZ(roll);
+  if (Math.abs(shiftNow - f.shift) > 0.0005) { shiftNow = f.shift; if (Math.abs(f.shift) > 0.001) camera.setViewOffset(innerWidth, innerHeight, -f.shift * innerWidth, 0, innerWidth, innerHeight); else camera.clearViewOffset(); camera.updateProjectionMatrix(); }
+  camera.updateMatrixWorld();
+  // the Sun: direction per stop (eased), light + shaders follow it
+  sunDir.set(...f.sun).normalize(); sun.position.copy(sunDir).multiplyScalar(100);
+  earthU.sunDir.value.copy(sunDir); earthU.sunDirO.value.copy(sunDir).applyQuaternion(tmpQ.copy(earth.quaternion).invert());
+  sky.position.copy(camera.position);
+  sunPos.copy(camera.position).addScaledVector(sunDir, 700); sunCore.position.copy(sunPos); sunCorona.position.copy(sunPos);
+  const sz = 700 * 0.11 * f.ss; sunCore.scale.set(sz, sz, 1); sunCorona.scale.set(sz * 2.6, sz * 2.6, 1); sunCorona.material.rotation = time * 0.01 * idle;
+  // lens flare (screen space, analytic occlusion against the planets)
+  ndc.copy(sunPos).project(camera); const inFront = ndc.z < 1 && Math.abs(ndc.x) < 1.25 && Math.abs(ndc.y) < 1.25;
+  const vis = inFront ? occluded() * THREE.MathUtils.smoothstep(1.25 - Math.max(Math.abs(ndc.x), Math.abs(ndc.y)), 0, 0.35) : 0;
+  flareVis += (vis - flareVis) * Math.min(1, dt * 8);
+  const fh = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 1.0;
+  flare.forEach((s) => { const u = s.userData, x = ndc.x * (1 - u.at), y = ndc.y * (1 - u.at); s.visible = flareVis > 0.01; if (!s.visible) return;
+    tmpV.set(x, y, 0.5).unproject(camera).sub(camera.position).normalize(); s.position.copy(camera.position).add(tmpV);
+    const w = u.size * fh * (u.aspect < 1 ? 1 : 1); s.scale.set(w, u.aspect < 1 ? w * u.aspect : w, 1); s.material.opacity = u.op * flareVis * (u.aspect < 1 ? f.ss * f.ss : Math.min(1, f.ss + 0.35)); });
+  // rocket
+  rocket.position.set(f.rk[0], f.rk[1] + idle * Math.sin(time * 1.4) * 0.06, f.rk[2]);
+  rocket.rotation.set(-f.tilt, 0, idle * Math.sin(time * 0.7) * 0.05 + (f.rk[0] > 0 ? 0.25 : -0.25) * Math.min(1, f.tilt));
+  rocketBody.rotation.y += dt * 0.4 * idle;
+  const thrust = 0.75 + 0.35 * Math.abs(vel) * 6 + 0.12 * Math.sin(time * 30) * idle; flame.scale.set(1.1 * thrust, 2.4 * thrust, 1); flame.material.opacity = Math.min(1, 0.55 + thrust * 0.3); flameCore.scale.set(0.45 * thrust, 1.1 * thrust, 1);
+  // planets turn
+  earth.rotation.y += dt * 0.04 * idle; earthU.cloudOff.value = (earthU.cloudOff.value + dt * 0.0022 * idle) % 1; mars.rotation.y += dt * 0.03 * idle; moonMesh.rotation.y += dt * 0.02 * idle; satBody.rotation.y += dt * 0.08 * idle;
+  mars.visible = marsAtmo.visible = camera.position.distanceTo(mars.position) < 90; moon.visible = camera.position.distanceTo(moon.position) < 90;
+  { const gd = camera.position.distanceTo(galaxy.position), gf = 1 - THREE.MathUtils.smoothstep(gd, 60, 120); galaxy.visible = gf > 0.01; dust.material.opacity = 0.32 * gf * (0.6 + 0.4 * THREE.MathUtils.smoothstep(gd, 16, 26)); galaxy.material.opacity = 0.85 * gf; }
+  galaxy.rotation.z += dt * 0.03 * idle; nebula.children.forEach((n) => { n.material.rotation += n.userData.spin * dt * idle; });
+  saturn.updateMatrixWorld(); satU.rc.value.copy(SAT); satU.rn.value.set(0, 1, 0).applyQuaternion(saturn.quaternion);
+  stars.material.size = 0.22 + Math.min(1.0, Math.abs(vel) * 1.6);
+  const idx = Math.round(cur); dots.forEach((d, i) => d.classList.toggle('on', i === idx));
+  const de = getDistEl(); if (de) de.textContent = fmt(f.dist);
+  grade.uniforms.t.value = idle ? (time % 10) : 0;
+  if (Q.dbg) { sky.visible = !Q.dbg.includes('sky'); if (Q.dbg.includes('flare')) flare.forEach((s) => s.visible = false); earth.visible = !Q.dbg.includes('earth'); earthAtmo.visible = !Q.dbg.includes('atmo'); nebula.visible = galaxy.visible = !Q.dbg.includes('neb'); stars.visible = !Q.dbg.includes('stars'); sunCore.visible = sunCorona.visible = !Q.dbg.includes('sun'); rocket.visible = !Q.dbg.includes('rocket'); }
+  if (Q.nopost) renderer.render(scene, camera); else composer.render(dt);
+  if (first) { first = false; canvas.classList.add('on'); window.__scene3dReady = true; }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+}
+if (renderer) (window.requestIdleCallback || ((f) => setTimeout(f, 60)))(() => { start().catch((e) => { console.warn('3D off:', e); document.documentElement.classList.add('no3d'); }); }, { timeout: 900 });
+</script>
+<script type="module" src="addon.js"></script>
+<script type="module" src="enhance.js"></script>
+<script defer src="addon-2.js"></script>
+</body></html>
