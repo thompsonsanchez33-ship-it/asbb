@@ -8,13 +8,13 @@ Made with [Craftable](https://craftable.sites.tab.bot).
 ## Files
 
 ```
-…                           
 addon-2.css                 # styles (design tokens, components, animations)
 addon-2.js                  # JavaScript
 addon.css                   # styles (design tokens, components, animations)
 addon.js                    # JavaScript
 enhance.js                  # JavaScript
 index.html                  # home page
+package.json                # data
 ```
 
 ## Contact links

@@ -1,0 +1,11 @@
+{
+  "name": "isbb-static-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static site for Isbank Global – Secure Digital Banking & Crypto",
+  "scripts": {
+    "build": "echo Build complete"
+  },
+  "author": "",
+  "license": "MIT"
+}
